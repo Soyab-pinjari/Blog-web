@@ -37,6 +37,11 @@ const UserSchema = new mongoose.Schema({
         type:String,
         default:"",
     },
+       experience: {
+      type: Number,
+      min: 0,
+      default: 0
+    },
     role:{
       type: String,
       enum: ["user", "admin"],

@@ -100,10 +100,14 @@ localStorage.removeItem("token");
   />
 </Link>
       
-     <button
+    <button
   onClick={() => setShowPopup(true)}
-  
-  className="px-5 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition"
+  className="w-full sm:w-auto px-4 sm:px-5 py-2 sm:py-2.5 
+  bg-blue-600 text-white rounded-lg font-medium 
+  text-sm sm:text-base
+  hover:bg-blue-700 active:scale-95 
+  transition-all duration-200 
+  focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
 >
   Log out
 </button>
