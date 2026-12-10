@@ -88,29 +88,33 @@ localStorage.removeItem("token");
   {isLoggedIn ? (
     <>
       {/* Profile */}
-      <Link
-  to="/profile"
-  className="flex items-center gap-2  rounded-lg px-3 py-2 hover:bg-gray-100"
->
-  <img
-    src={profileImage}
-    alt="Profile"
+    <div className="flex items-center gap-3">
+
+  <Link
+    to="/profile"
+    className="flex items-center justify-center rounded-lg p-2 hover:bg-gray-100 shrink-0"
+  >
+    <img
+      src={profileImage}
+      alt="Profile"
       loading="lazy"
-    className="w-10 h-10 rounded-full object-cover"
-  />
-</Link>
-      
-    <button
-  onClick={() => setShowPopup(true)}
-  className="w-full sm:w-auto px-4 sm:px-5 py-2 sm:py-2.5 
-  bg-blue-600 text-white rounded-lg font-medium 
-  text-sm sm:text-base
-  hover:bg-blue-700 active:scale-95 
-  transition-all duration-200 
-  focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
->
-  Log out
-</button>
+      className="w-10 h-10 min-w-10 shrink-0 rounded-full object-cover"
+    />
+  </Link>
+
+  <button
+    onClick={() => setShowPopup(true)}
+    className="w-auto shrink-0 px-4 sm:px-5 py-2 sm:py-2.5
+    bg-blue-600 text-white rounded-lg font-medium
+    text-sm sm:text-base
+    hover:bg-blue-700 active:scale-95
+    transition-all duration-200
+    focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+  >
+    Log out
+  </button>
+
+</div>
 <ConfirmPopup isOpen={showPopup} onClose={() => setShowPopup(false)} onConfirm={handleLogout} />
     </>
   ) : (
