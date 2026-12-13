@@ -29,7 +29,6 @@ const createBlog = async (req, res) => {
             });
         }
 
-        // Check category
         const categoryExists = await Category.findOne({
             slug: category
         });
@@ -41,7 +40,6 @@ const createBlog = async (req, res) => {
             });
         }
 
-        // Upload blog cover image to Cloudinary
         const result = await uploadToCloudinary(
             req.file.buffer,
             "blog-app/blogs"
@@ -55,7 +53,7 @@ const createBlog = async (req, res) => {
             // Save Cloudinary URL
             coverImage: result.secure_url,
 
-            // Save category slug
+         
             category: categoryExists.slug,
 
             author: req.user.userId
@@ -89,8 +87,6 @@ const createBlog = async (req, res) => {
 };
 const getAllBlog = async(req,res)=>{
     
-    console.log("hello")
-    console.time("BLOG API");
     try {
         const {category}=req.query;
         const filter = {};
