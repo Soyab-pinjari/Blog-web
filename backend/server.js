@@ -10,9 +10,21 @@ const blogRoute = require("./Routes/blogRoute");
 const userRoutes = require("./Routes/userRoute");
 const categoryRoutes = require("./Routes/categoryRoutes");
 
+const allowedOrigins = [
+    "https://blog-website-blue-three-59.vercel.app",
+    "http://localhost:5173",
+    process.env.CLIENT_URL,
+].filter(Boolean).map((o) => o.replace(/\/$/, ""));
+
 app.use(
     cors({
-        origin: "blog-website-blue-three-59.vercel.app",
+        origin: (origin, callback) => {
+            // allow tools like Postman (no origin) and whitelisted sites
+            if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+            return callback(new Error("Not allowed by CORS: " + origin));
+        },
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"],
     })
 );
 
