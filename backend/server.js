@@ -12,7 +12,7 @@ const categoryRoutes = require("./Routes/categoryRoutes");
 
 app.use(
     cors({
-        origin: "https://blog-web-eta-nine.vercel.app",
+        origin: "blog-website-blue-three-59.vercel.app",
     })
 );
 
